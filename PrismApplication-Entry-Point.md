@@ -1,6 +1,6 @@
 To get started using Prism.Avalonia we simply need to add a few pieces to your base Avalonia program's entry point. This example comes directly from the `SampleDialogApp` in the repository.
 
-## Getting Started
+## Basic Entry Point
 
 You may choose to separate your `Program.cs` and `App.axml.cs` or just throw everything into your `App.axml.cs` file.  Below is example of them split apart.
 
@@ -61,8 +61,11 @@ namespace SampleDialogApp
 
         protected override void RegisterTypes(IContainerRegistry containerRegistry)
         {
+            // Main shell window
             containerRegistry.Register<MainWindow>();
-            containerRegistry.RegisterDialog<NotificationDialogView, NotificationDialogViewModel>();
+
+            // Optional IDialogService
+            // containerRegistry.RegisterDialog<NotificationDialogView, NotificationDialogViewModel>();
         }
     }
 }
