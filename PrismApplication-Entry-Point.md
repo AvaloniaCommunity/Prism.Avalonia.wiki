@@ -4,6 +4,8 @@ To get started using Prism.Avalonia we simply need to add a few pieces to your b
 
 You may choose to separate your `Program.cs` and `App.axml.cs` or just throw everything into your `App.axml.cs` file.  Below is example of them split apart.
 
+As per the [Application Lifetimes](https://github.com/AvaloniaUI/Avalonia/wiki/Application-lifetimes) documentation, it is preferred to use `Program.cs` since Things aren't ready yet, so at this point, you shouldn't use any Avalonia types or anything that expects a SynchronizationContext to be ready.
+
 ### Program.cs
 
 ```cs
