@@ -138,7 +138,6 @@ Step 2,
 ```cs
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Controls.Notifications;
 using Avalonia.Markup.Xaml;
 using Prism.Ioc;
 using SampleApp.Services;
