@@ -115,6 +115,9 @@ namespace SampleApp.Services
     {
       if (_notificationManager is { } nm)
       {
+        // WARNING: If you have a threading issue, try using `Dispatcher.UIThread..` instead of `RxApp..`
+        // Dispatcher.UIThread.InvokeAsync(() =>
+        // {
         RxApp.MainThreadScheduler.Schedule(() =>
         {
           nm.Show(
