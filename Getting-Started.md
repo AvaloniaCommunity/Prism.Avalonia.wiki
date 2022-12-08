@@ -1,9 +1,62 @@
 _**Coming Soon**_
 
-Until we get our own Visual Studio Template extension completed, it's recommended to use the Avalonia Template to make things easy.
+Until we get our own Visual Studio Template extension completed, it's recommended to use the Avalonia Template to make adding Window and UserControl views easier - [VS 2019/2017](https://marketplace.visualstudio.com/items?itemName=AvaloniaTeam.AvaloniaforVisualStudio), [VS 2022](https://marketplace.visualstudio.com/items?itemName=AvaloniaTeam.AvaloniaVS).
 
-## New Project
-_**Coming Soon**_
+## Main Entry Point
+
+Though the `Main` entry point of your Avalonia application remains the same, you must make a few minor changes to your `App.xaml.cs` file.
+
+When your Prism.Avalonia app starts up, the following 3 methods are invoked inside your `App` class in this order:
+
+1. `ConfigureViewModelLocator()`
+2. `Initialize();`
+3. `OnInitialized();`
+
+### App.xaml.cs
+
+1. Inherit from `PrismApplication`
+2. `Initialize()` method
+
+```cs
+using System;
+using Avalonia;
+using Avalonia.Markup.Xaml;
+using Prism.DryIoc;
+using Prism.Ioc;
+using Prism.Regions;
+
+namespace SampleMvvmApp;
+
+/// <summary>Application entry point.</summary>
+public class App : PrismApplication
+{
+    public override void Initialize()
+    {
+        AvaloniaXamlLoader.Load(this);
+
+        // Initializes Prism.Avalonia
+        base.Initialize();
+    }
+
+    /// <summary>User interface entry point, called after Register and ConfigureModules.</summary>
+    /// <returns>Startup View.</returns>
+    protected override IAvaloniaObject CreateShell()
+    {
+        Console.WriteLine("CreateShell()");
+        return Container.Resolve<MainWindow>();
+    }
+
+    /// <summary>Called after Initialize.</summary>
+    protected override void OnInitialized()
+    {
+        // Register Views to the Region it will appear in. Don't register them in the ViewModel.
+        var regionManager = Container.Resolve<IRegionManager>();
+
+        // Prism v11.0.0-prev4 - Throws an error on XAML.
+    }
+}
+
+```
 
 ## Registering Views
 _**Coming Soon**_
