@@ -2,7 +2,7 @@ _**Coming Soon**_
 
 Until we get our own Visual Studio Template extension completed, it's recommended to use the Avalonia Template to make adding Window and UserControl views easier - [VS 2019/2017](https://marketplace.visualstudio.com/items?itemName=AvaloniaTeam.AvaloniaforVisualStudio), [VS 2022](https://marketplace.visualstudio.com/items?itemName=AvaloniaTeam.AvaloniaVS).
 
-## Main Entry Point
+## Basic Configuration
 
 Though the `Main` entry point of your Avalonia application remains the same, you must make a few minor changes to your `App.xaml.cs` file.
 
@@ -39,6 +39,13 @@ public class App : PrismApplication
         base.Initialize();
     }
 
+    /// <summary>Register Services and Views.</summary>
+    /// <param name="containerRegistry"></param>
+    protected override void RegisterTypes(IContainerRegistry containerRegistry)
+    {
+        // Invoked by base.Initialize()
+        // ...
+    }
 
     /// <summary>User interface entry point, called after Register and ConfigureModules.</summary>
     /// <returns>Startup View.</returns>
