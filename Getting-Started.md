@@ -80,9 +80,12 @@ Whether it's the shell `Window` or a `UserControl` a few base properties must be
 ```
 
 
-### Register Views and Services
+### RegisterTypes - Views and Services
 
-To register Views and Services for dependency injection and more importantly bindings for views, override the `RegisterTypes(IContainerRegistry containerRegistry)` method in your `App` class.
+To register **Views ** and **Services** for dependency injection and more importantly data bindings for Views, override the `RegisterTypes(IContainerRegistry containerRegistry)` method in your `App` class.
+
+
+**Sample:**
 
 ```cs
 using System;
@@ -110,7 +113,7 @@ public class App : PrismApplication
     protected override void RegisterTypes(IContainerRegistry containerRegistry)
     {
         // Services
-        containerRegistry.RegisterSingleton<INotificationService, NotificationService>();
+        containerRegistry.RegisterSingleton<ILogService, LogService>();
 
         // Views - Region Navigation
         containerRegistry.RegisterForNavigation<DashboardView, DashboardViewModel>();
@@ -136,11 +139,29 @@ public class App : PrismApplication
 }
 ```
 
-## Registering Views for Navigation
+## Registering Views and ViewModels
 
 In Avalonia, the `UserControl` is used for your View/Page.  To get started, you 
 
-## PrismApplication Overridable Methods
+**App.xaml.cs**
+
+```
+    /// <summary>Register Services and Views.</summary>
+    /// <param name="containerRegistry"></param>
+    protected override void RegisterTypes(IContainerRegistry containerRegistry)
+    {
+        ...
+
+        // Views - Region Navigation
+        containerRegistry.RegisterForNavigation<DashboardView, DashboardViewModel>();
+    }
+```
+
+**DashboardViewModel.axaml**
+
+
+
+## BONUS - PrismApplication Overridable Methods
 
 When your Prism.Avalonia `App` starts, the following overridable methods are invoked inside your `App` class in this order:
 
