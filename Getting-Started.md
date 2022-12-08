@@ -46,9 +46,43 @@ public class App : PrismApplication
         // Initializes Prism.Avalonia
         base.Initialize();
     }
+
+    /// <summary>User interface entry point, called after Register and ConfigureModules.</summary>
+    /// <returns>Startup View.</returns>
+    protected override IAvaloniaObject CreateShell()
+    {
+        // Input your main shell window name
+        return Container.Resolve<MainWindow>();
+    }
+}
 ```
 
+### Defining a View
+
+Whether it's the shell `Window` or a `UserControl` a few base properties must be set in the root element.  In an upcoming release, you no longer need to specify the `AutoWireViewModel` property, as it will be automatically detected.
+
+* `xmlns:prism="http://prismlibrary.com/"`
+* `prism:ViewModelLocator.AutoWireViewModel="True"`
+* `x:Class="NAMESPACE.CLASSNAME"`
+
+**Sample:**
+
+```xml
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:core="clr-namespace:SampleMvvmApp;assembly=SampleMvvmApp"
+        xmlns:views="using:SampleMvvmApp.Views"
+        xmlns:prism="http://prismlibrary.com/"
+        prism:ViewModelLocator.AutoWireViewModel="True"
+        x:Class="SampleMvvmApp.Views.MainWindow"
+        Title="Sample Application"
+        Height="500" Width="700">
+```
+
+
 ### Register Views and Services
+
+To register Views and Services for dependency injection and more importantly bindings for views, override the `RegisterTypes(IContainerRegistry containerRegistry)` method in your `App` class.
 
 ```cs
 using System;
@@ -79,7 +113,8 @@ public class App : PrismApplication
         containerRegistry.RegisterSingleton<INotificationService, NotificationService>();
 
         // Views - Region Navigation
-        containerRegistry.RegisterForNavigation<DashboardView, DashboardViewModel>();    }
+        containerRegistry.RegisterForNavigation<DashboardView, DashboardViewModel>();
+    }
 
     /// <summary>User interface entry point, called after Register and ConfigureModules.</summary>
     /// <returns>Startup View.</returns>
@@ -99,35 +134,11 @@ public class App : PrismApplication
         regionManager.RegisterViewWithRegion(RegionNames.ContentRegion, typeof(DashboardView));
     }
 }
-
 ```
 
 ## Registering Views for Navigation
 
 In Avalonia, the `UserControl` is used for your View/Page.  To get started, you 
-
-### Defining a View
-
-Whether it's the main `Window` or a `UserControl` the following base properties must be set in the root element.
-
-In upcoming releases, you no longer need to specify the `AutoWireViewModel` property, as it will be automatically detected.
-
-* `xmlns:prism="http://prismlibrary.com/"`
-* `prism:ViewModelLocator.AutoWireViewModel="True"`
-* `x:Class="NAMESPACE.CLASSNAME"`
-
-Sample:
-```xml
-<Window xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:core="clr-namespace:SampleMvvmApp;assembly=SampleMvvmApp"
-        xmlns:views="using:SampleMvvmApp.Views"
-        xmlns:prism="http://prismlibrary.com/"
-        prism:ViewModelLocator.AutoWireViewModel="True"
-        x:Class="SampleMvvmApp.Views.MainWindow"
-        Title="Sample Application"
-        Height="500" Width="700">
-```
 
 ## PrismApplication Overridable Methods
 
