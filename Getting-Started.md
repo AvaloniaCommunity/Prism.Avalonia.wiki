@@ -39,6 +39,7 @@ public class App : PrismApplication
         base.Initialize();
     }
 
+
     /// <summary>User interface entry point, called after Register and ConfigureModules.</summary>
     /// <returns>Startup View.</returns>
     protected override IAvaloniaObject CreateShell()
