@@ -70,10 +70,11 @@ public class App : PrismApplication
 
 ```
 
-## Registering Views
-_**Coming Soon**_
+## Registering Views for Navigation
 
-## Defining a View
+In Avalonia, the `UserControl` is used for your View/Page.  To get started, you 
+
+### Defining a View
 
 Whether it's the main `Window` or a `UserControl` the following base properties must be set in the root element.
 
