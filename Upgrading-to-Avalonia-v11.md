@@ -15,7 +15,13 @@ Developers must define the `DataType` property of the `DataTemplate` and `ItemTe
 
 When using [Compiled Bindings](https://docs.avaloniaui.net/docs/data-binding/compiledbindings) in your XAML, not only will your applications perform better, but it will also allow the compiler will throw an error immediately so that you do not get any surprises at runtime.
 
-To use this feature, add the properties, `x:CompileBindings="True"` and `x:DataType="vm:YOURVIEWMODEL"` to the control/window element. Please see the official documentation for Compiled Bindings to better assist your project's needs.
+To get started using Compiled Bindings you must add a few properties to your main control/window element.
+
+1. `xmlns:vm="using:NAMESPACE.OF.VIEWMODEL"`
+2. `x:CompileBindings="True"`
+3. `x:DataType="vm:YOURVIEWMODEL"`
+
+For more information, see the official documentation of Compiled Bindings to better assist your project's needs.
 
 **Sample:**
 
