@@ -14,8 +14,9 @@ When your Prism.Avalonia app starts up, the following 3 methods are invoked insi
 
 ### App.xaml.cs
 
-1. Inherit from `PrismApplication`
-2. `Initialize()` method
+1. `partial class App` - Inherit from `PrismApplication` instead of, `Application`
+2. `Initialize()` method, add `base.Initialize();`
+3. Remove `OnFrameworkInitializationCompleted()` method. Prism.Avalonia takes care of this for you.
 
 ```cs
 using System;
@@ -52,7 +53,7 @@ public class App : PrismApplication
         // Register Views to the Region it will appear in. Don't register them in the ViewModel.
         var regionManager = Container.Resolve<IRegionManager>();
 
-        // Prism v11.0.0-prev4 - Throws an error on XAML.
+        // ...
     }
 }
 
