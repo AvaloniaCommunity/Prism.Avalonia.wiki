@@ -28,8 +28,8 @@ For more information, see the official documentation of Compiled Bindings to bet
 ```xml
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:vm="using:SampleMvvmApp.ViewModels"
              xmlns:system="clr-namespace:System;assembly=mscorlib"
+             xmlns:vm="using:SampleMvvmApp.ViewModels"
              x:Class="SampleMvvmApp.Views.DashboardView"
              x:CompileBindings="True"
              x:DataType="vm:DashboardViewModel">
