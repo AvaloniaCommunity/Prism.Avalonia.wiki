@@ -43,15 +43,17 @@ public class App : PrismApplication
     /// <param name="containerRegistry"></param>
     protected override void RegisterTypes(IContainerRegistry containerRegistry)
     {
-        // Invoked by base.Initialize()
-        // ...
-    }
+        // Services
+        containerRegistry.RegisterSingleton<INotificationService, NotificationService>();
+
+        // Views - Region Navigation
+        containerRegistry.RegisterForNavigation<DashboardView, DashboardViewModel>();    }
 
     /// <summary>User interface entry point, called after Register and ConfigureModules.</summary>
     /// <returns>Startup View.</returns>
     protected override IAvaloniaObject CreateShell()
     {
-        Console.WriteLine("CreateShell()");
+        // Input your main shell window name
         return Container.Resolve<MainWindow>();
     }
 
@@ -61,7 +63,8 @@ public class App : PrismApplication
         // Register Views to the Region it will appear in. Don't register them in the ViewModel.
         var regionManager = Container.Resolve<IRegionManager>();
 
-        // ...
+        // Default views for Prism's Regions
+        regionManager.RegisterViewWithRegion(RegionNames.ContentRegion, typeof(DashboardView));
     }
 }
 
