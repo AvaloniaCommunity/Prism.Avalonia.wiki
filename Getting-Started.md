@@ -4,6 +4,10 @@ Until we get our own Visual Studio Template extension completed, it's recommende
 
 ## Basic Configuration
 
+This section steps you through the basic requirements to get your Prism.Avalonia project up and running.
+
+If you're familiar with Prism.WPF, you're already ahead of the game! Prism.Avalonia is nearly a 1-to-1 implementation.
+
 ### Install NuGet Packages
 
 Prism.Avalonia v8.x requires the following Packages to be installed. Currently, only DryIoc is supported with v8.1.97
@@ -13,7 +17,7 @@ Prism.Avalonia v8.x requires the following Packages to be installed. Currently, 
 | Prism.Avalonia | [![Prism.Avalonia NuGet Badge](https://buildstats.info/nuget/Prism.Avalonia?dWidth=70&includePreReleases=true)](https://www.nuget.org/packages/Prism.Avalonia/)
 | Prism.DryIoc.Avalonia | [![Prism.DryIoc.Avalonia NuGet Badge](https://buildstats.info/nuget/Prism.DryIoc.Avalonia?dWidth=70&includePreReleases=true)](https://www.nuget.org/packages/Prism.DryIoc.Avalonia/)
 
-### Create Shell
+## Create Shell
 
 The `Main` entry point of your Avalonia application does not require changes.
 
@@ -80,68 +84,43 @@ Whether it's the shell `Window` or a `UserControl` a few base properties must be
 ```
 
 
-### RegisterTypes - Views and Services
+### RegisterTypes
 
-To register **Views ** and **Services** for dependency injection and more importantly data bindings for Views, override the `RegisterTypes(IContainerRegistry containerRegistry)` method in your `App` class.
-
-
-**Sample:**
+To register your **Services** and/or **Views** to use Dependency Injection, you'll need to add the `RegisterTypes(IContainerRegistry containerRegistry)` method in your `App` class. In the next section, we'll use this method again for registering views for navigation.
 
 ```cs
-using System;
-using Avalonia;
-using Avalonia.Markup.Xaml;
-using Prism.DryIoc;
-using Prism.Ioc;
-using Prism.Regions;
-
-namespace SampleMvvmApp;
-
-/// <summary>Application entry point.</summary>
-public class App : PrismApplication
-{
-    public override void Initialize()
-    {
-        AvaloniaXamlLoader.Load(this);
-
-        // Initializes Prism.Avalonia
-        base.Initialize();
-    }
-
     /// <summary>Register Services and Views.</summary>
     /// <param name="containerRegistry"></param>
     protected override void RegisterTypes(IContainerRegistry containerRegistry)
     {
         // Services
         containerRegistry.RegisterSingleton<ILogService, LogService>();
-
-        // Views - Region Navigation
-        containerRegistry.RegisterForNavigation<DashboardView, DashboardViewModel>();
     }
+```
 
-    /// <summary>User interface entry point, called after Register and ConfigureModules.</summary>
-    /// <returns>Startup View.</returns>
-    protected override IAvaloniaObject CreateShell()
+
+**Sample Service:**
+
+```cs
+public interface ILogService
+{
+    void Debug(string message);
+}
+
+public class LogService : ILogService
+{
+    public Debug(string message)
     {
-        // Input your main shell window name
-        return Container.Resolve<MainWindow>();
-    }
-
-    /// <summary>Called after Initialize.</summary>
-    protected override void OnInitialized()
-    {
-        // Register Views to the Region it will appear in. Don't register them in the ViewModel.
-        var regionManager = Container.Resolve<IRegionManager>();
-
-        // Default views for Prism's Regions
-        regionManager.RegisterViewWithRegion(RegionNames.ContentRegion, typeof(DashboardView));
+        Console.WriteLine(message);
     }
 }
 ```
 
 ## Registering Views and ViewModels
 
-In Avalonia, the `UserControl` is used for your View/Page.  To get started, you 
+In Avalonia, the `UserControl` is used for your View/Page.  To get started, you're going to include the following in your `RegisterTypes` method in your `App.xaml.cs` file.
+
+Next, you
 
 **App.xaml.cs**
 
@@ -157,9 +136,79 @@ In Avalonia, the `UserControl` is used for your View/Page.  To get started, you
     }
 ```
 
-**DashboardViewModel.axaml**
+**DashboardView.axaml**
 
+```xaml
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:prism="http://prismlibrary.com/"
+             xmlns:system="clr-namespace:System;assembly=mscorlib"
+             xmlns:vm="using:SampleMvvmApp.ViewModels"
+             x:Class="SampleMvvmApp.Views.DashboardView"
+             x:CompileBindings="True"
+             x:DataType="vm:DashboardViewModel">
+  <StackPanel>
+    <Label Content="Welcome to the Dashboard!" FontSize="32" />
+    <Button Content="Test" Command="{Binding CmdTest}" />
+  </StackPanel>
+<UserControl>
+```
 
+**DashboardView.axml.cs
+
+```xml
+using Avalonia.Controls;
+using Avalonia.Markup.Xaml;
+
+namespace SampleMvvmApp.Views;
+
+/// <summary>DashboardView.</summary>
+public partial class DashboardView : UserControl
+{
+    public DashboardView()
+    {
+        this.InitializeComponent();
+    }
+
+    private void InitializeComponent()
+    {
+        AvaloniaXamlLoader.Load(this);
+    }
+}
+```
+
+**DashboardViewModel.cs
+
+```cs
+public class DashboardViewModel : BindableBase
+{
+}
+```
+
+## Register For Navigation and RegionManager
+
+To register a View for Navigation, we'll utilize Prism's Region feature.
+
+```cs
+    /// <summary>User interface entry point, called after Register and ConfigureModules.</summary>
+    /// <returns>Startup View.</returns>
+    protected override IAvaloniaObject CreateShell()
+    {
+        // Input your main shell window name
+        return Container.Resolve<MainWindow>();
+    }
+
+    /// <summary>Called after Initialize.</summary>
+    protected override void OnInitialized()
+    {
+        // Register Views to the Region it will appear in. Don't register them in the ViewModel.
+        var regionManager = Container.Resolve<IRegionManager>();
+
+        // Default views for Prism's Regions
+        regionManager.RegisterViewWithRegion("ContentRegion", typeof(DashboardView));
+    }
+}
+```
 
 ## BONUS - PrismApplication Overridable Methods
 
