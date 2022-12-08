@@ -4,19 +4,51 @@ Until we get our own Visual Studio Template extension completed, it's recommende
 
 ## Basic Configuration
 
-Though the `Main` entry point of your Avalonia application remains the same, you must make a few minor changes to your `App.xaml.cs` file.
+### Install NuGet Packages
 
-When your Prism.Avalonia app starts up, the following 3 methods are invoked inside your `App` class in this order:
+Prism.Avalonia v8.x requires the following Packages to be installed. Currently, only DryIoc is supported with v8.1.97
 
-1. `ConfigureViewModelLocator()`
-2. `Initialize();`
-3. `OnInitialized();`
+| Package | NuGet |
+|-|-|
+| Prism.Avalonia | [![Prism.Avalonia NuGet Badge](https://buildstats.info/nuget/Prism.Avalonia?dWidth=70&includePreReleases=true)](https://www.nuget.org/packages/Prism.Avalonia/)
+| Prism.DryIoc.Avalonia | [![Prism.DryIoc.Avalonia NuGet Badge](https://buildstats.info/nuget/Prism.DryIoc.Avalonia?dWidth=70&includePreReleases=true)](https://www.nuget.org/packages/Prism.DryIoc.Avalonia/)
 
-### App.xaml.cs
+### Create Shell
 
-1. `partial class App` - Inherit from `PrismApplication` instead of, `Application`
-2. `Initialize()` method, add `base.Initialize();`
-3. Remove `OnFrameworkInitializationCompleted()` method. Prism.Avalonia takes care of this for you.
+The `Main` entry point of your Avalonia application does not require changes.
+
+Inside the `App` class (App.xaml.cs), a few minor changes are needed.
+
+1. Update your `App` class to inherit from `PrismApplication` instead of, `Application`
+2. Add an `Initialize()` method and add `base.Initialize();`
+    * `base.Initialize();` is required to begin the initialization of Prism.Avalonia
+3. Remove `OnFrameworkInitializationCompleted()` method if it exists. Prism.Avalonia takes care of this for you.
+
+**App.xaml.cs**:
+
+```cs
+using System;
+using Avalonia;
+using Avalonia.Markup.Xaml;
+using Prism.DryIoc;
+using Prism.Ioc;
+using Prism.Regions;
+
+namespace SampleMvvmApp;
+
+/// <summary>Application entry point.</summary>
+public class App : PrismApplication
+{
+    public override void Initialize()
+    {
+        AvaloniaXamlLoader.Load(this);
+
+        // Initializes Prism.Avalonia
+        base.Initialize();
+    }
+```
+
+### Register Views and Services
 
 ```cs
 using System;
@@ -96,3 +128,15 @@ Sample:
         Title="Sample Application"
         Height="500" Width="700">
 ```
+
+## PrismApplication Overridable Methods
+
+When your Prism.Avalonia `App` starts, the following overridable methods are invoked inside your `App` class in this order:
+
+1. `ConfigureViewModelLocator()`
+2. `Initialize();`
+3. `RegisterTypes(IContainerRegistry);`
+4. `ConfigureModuleCatalog(IModuleCatalog)`
+5. `RegisterFrameworkExceptionTypes()`
+6. `CreateShell();`
+5. `OnInitialized();`
