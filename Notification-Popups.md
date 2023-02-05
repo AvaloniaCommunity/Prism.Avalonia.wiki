@@ -10,29 +10,29 @@ Add to your ViewModel:
 using Prism.Commands;
 using SampleApp.Services;
 
-namespace SampleApp.ViewModels
+namespace SampleApp.ViewModels;
+
+public class DashboardViewModel : ViewModelBase
 {
-  public class DashboardViewModel : ViewModelBase
+  private readonly INotificationService _notificationService;
+
+  public DashboardViewModel(INotificationService notifyService)
   {
-    private readonly INotificationService _notificationService;
-
-    public DashboardViewModel(INotificationService notifyService)
-    {
-      _notificationService = notifyService;
-
-      Title = "Dashboard";
-    }
+    _notificationService = notifyService;
+    Title = "Dashboard";
   }
+
+  public DelegateCommand CmdNotification => new(() =>
+  {
+    _notification.Show("Hello Prism!", "Notification Pop-up Message.");
+
+    // Alternate OnClick action
+    ////_notification.Show("Hello Prism!", "Notification Pop-up Message.", () =>
+    ////{
+    ////  // Action to perform
+    ////});
+  });
 }
-```
-
-Perform an action when clicking on the pop-up
-
-```cs
-_notificationService.Show("Your Title Here", "I'm from DI Service!", () =>
-{
-  // Perform action when pop-up is clicked
-});
 ```
 
 ## Implementing Avalonia Notification
