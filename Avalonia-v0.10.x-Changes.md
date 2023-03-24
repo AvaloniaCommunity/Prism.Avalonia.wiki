@@ -11,7 +11,9 @@ See also, Avalonia [Change Log](https://github.com/AvaloniaUI/Avalonia/releases/
 
 ## Remote X11 via SSH
 
-The following error is thrown when attempting to remote X11 via SSH on a Windows machine. Resulting in `Unhandled exception. System.Exception: XOpenDisplay failed`
+The following error is thrown when attempting to remote X11 via SSH on a Windows machine. Resulting in `Unhandled exception. System.Exception: XOpenDisplay failed`.
+
+To remedy this issue, make sure you are issuing set `DISPLAY`
 
 ```txt
 ssh -X testuser@000.000.000.000
