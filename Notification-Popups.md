@@ -35,7 +35,7 @@ public class DashboardViewModel : ViewModelBase
 }
 ```
 
-## How to Implement (Avalonia v10.x)
+## Implement on Avalonia v10.x
 
 To implement, we're going to need to create/modify a few files in your project. First, we're going to need to create a service for calling the Notifications. Next, we need to add a wire-up code in your **Main Window** class. And finally, register the service.
 
