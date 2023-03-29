@@ -35,7 +35,7 @@ public class DashboardViewModel : ViewModelBase
 }
 ```
 
-## Implementing Avalonia Notification
+## How to Implement (Avalonia v10.x)
 
 To implement, we're going to need to create/modify a few files in your project. First, we're going to need to create a service for calling the Notifications. Next, we need to add a wire-up code in your **Main Window** class. And finally, register the service.
 
@@ -44,11 +44,9 @@ To implement, we're going to need to create/modify a few files in your project. 
 3. `Views\MainWindow.axaml.cs`
 4. `App.xaml.cs`
 
-## Notification Service
+### Notification Service
 
-We'll start by creating an `INotificationService` interface and then the `NotificationService` class.
-
-### INotificationService
+**INotificationService.cs**
 
 ```cs
 using System;
@@ -67,7 +65,7 @@ namespace SampleApp.Services
 }
 ```
 
-### NotificationService
+**NotificationService.cs**
 
 ```cs
 using System;
@@ -134,9 +132,9 @@ namespace SampleApp.Services
 }
 ```
 
-## Main Window
+### Main Window
 
-Step 2, 
+Next, set the host window for notification pop-ups.
 
 ```cs
 using Avalonia;
@@ -171,7 +169,7 @@ namespace SampleApp.Views
 }
 ```
 
-## App.axml.cs
+### App.axml.cs
 
 Finally, register the Notification Service that you've created in Step-1 with Prism.
 
