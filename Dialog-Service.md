@@ -1,5 +1,7 @@
 The DialogService is used to create custom dialog windows (_pop-up window_) as either Modal or Non-Modal. Modal windows are ones that have a parent/owner window.
 
+Check out our ***SampleDialogApp*** for implementation examples.
+
 ## How to Use
 
 ***WORK-IN-PROGRESS***
