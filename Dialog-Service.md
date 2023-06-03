@@ -2,6 +2,8 @@ The DialogService is used to create custom dialog windows (_pop-up window_) as e
 
 Check out our ***SampleDialogApp*** for implementation examples.
 
+![image](https://github.com/AvaloniaCommunity/Prism.Avalonia/assets/1216684/6a1fef52-cf91-42af-be75-bf45a435dcba)
+
 ## How to Use
 
 Important namespaces:
