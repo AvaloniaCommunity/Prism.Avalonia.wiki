@@ -1,5 +1,7 @@
 Using Avalonia's Popup Notification can easily be integrated into your Prism.Avalonia project. Below, we'll show you just how to do that.
 
+![image](https://github.com/AvaloniaCommunity/Prism.Avalonia/assets/1216684/2fadce1d-7e1b-4d29-b528-8364bddb7f57)
+
 For a full sample, check out the [Learn Prism Avalonia Outlookish](https://github.com/DamianSuess/Learn.PrismAvaloniaOutlookish) sample project which performs this exact implementation.
 
 ## Usage
