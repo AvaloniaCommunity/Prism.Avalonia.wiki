@@ -1,6 +1,6 @@
 Welcome to the Prism.Avalonia wiki!
 
-Currently, Prism.Avalonia is built using Avalonia v0.10.16, which means that it currently does not support v11-preview.
+Currently, Prism.Avalonia is built using Avalonia v11.0 and Prism v8.1.97.
 
 If you are new to Avalonia and are familiar with WPF, check out the [[Avalonia vs WPF]] wiki page for more information.
 
