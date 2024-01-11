@@ -6,8 +6,6 @@ If you are new to Avalonia and are familiar with WPF, check out the [[Avalonia v
 
 For those familiar with the Prism library, jump right to the [[PrismApplication Entry Point]] page to get started.
 
-## Coming Soon
-
-Avalonia v11 (preview) support is underway!
+## Upgrading to Avalonia v11.x
 
 Check out the [[Upgrading to Avalonia v11]] wiki page for more information about migrating your projects.
