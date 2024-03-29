@@ -37,7 +37,7 @@ For more information, see the official documentation of Compiled Bindings to ass
              x:DataType="vm:DashboardViewModel">
 ```
 
-## AvaloniaLocator
+## AvaloniaLocator via ViewModels (MVVM)
 
 ### IRuntimePlatform
 
@@ -59,8 +59,47 @@ platform = info.Value.OperatingSystem.ToString();
 Avalonia v0.10:
 
 ```cs
+// Some ViewModel
   if (string.IsNullOrEmpty(text) || Application.Current is null || Application.Current.Clipboard is null)
     return;
 
   await Application.Current.Clipboard.SetTextAsync(text);
+```
+
+Avalonia v11.x
+
+```cs
+// SampleView.axaml.cs
+public partial class SampleView : UserControl
+{
+    private readonly SampleViewModel? _vm;
+
+    public DeviceView()
+    {
+        InitializeComponent();
+        _vm = DataContext as SampleViewModel;
+    }
+
+    protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnAttachedToVisualTree(e);
+        if (_vm is not null)
+            _vm.HostWindow = TopLevel.GetTopLevel(this);
+    }
+
+    private void InitializeComponent()
+    {
+        AvaloniaXamlLoader.Load(this);
+    }
+}
+
+// SampleViewModel
+public DelegateCommand CmdCopyToClipboard => new(async () =>
+{
+  if (HostWindow is null || HostWindow.Clipboard is null)
+    return;
+
+  var contents = "Hello from Suess Labs and Prism.Avalonia!";
+  await HostWindow.Clipboard.SetTextAsync(contents);
+}
 ```
