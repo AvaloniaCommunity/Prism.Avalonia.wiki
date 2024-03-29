@@ -2,6 +2,8 @@ This page will help you upgrade your application to the latest Avalonia v11.
 
 ## Deprecations
 
+https://github.com/AvaloniaUI/Avalonia/wiki/Breaking-Changes
+
 * `DropDown` -> `ComboBox`
 
 ## DataTemplates and DataTypes
