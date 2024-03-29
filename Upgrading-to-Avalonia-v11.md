@@ -103,3 +103,25 @@ public DelegateCommand CmdCopyToClipboard => new(async () =>
   await HostWindow.Clipboard.SetTextAsync(contents);
 }
 ```
+
+
+### Acrylic Blur
+```xaml
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        ...
+        TransparencyLevelHint="AcrylicBlur"
+        Background="Transparent"
+        Title="{Binding Title}">
+
+  <!-- RowDefinitions="*,150,Auto" -->
+  <Grid ColumnDefinitions="Auto,*" RowDefinitions="*,Auto">
+    <ExperimentalAcrylicBorder IsHitTestVisible="False">
+      <ExperimentalAcrylicBorder.Material>
+        <ExperimentalAcrylicMaterial BackgroundSource="Digger"
+                                     TintColor="LightGray"
+                                     TintOpacity="0.1"
+                                     MaterialOpacity="0.65" />
+      </ExperimentalAcrylicBorder.Material>
+    </ExperimentalAcrylicBorder>
+```
