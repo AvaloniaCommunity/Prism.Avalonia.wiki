@@ -1,5 +1,9 @@
 This page will help you upgrade your application to the latest Avalonia v11.
 
+## Deprecations
+
+* `DropDown` -> `ComboBox`
+
 ## DataTemplates and DataTypes
 
 This is a breaking change that affects your Views.
@@ -7,13 +11,11 @@ This is a breaking change that affects your Views.
 Developers must define the `DataType` property of the `DataTemplate` and `ItemTemplate` elements.
 
 
-## Tips To Avoid Issues
-
-### Use CompileBindings
+## Use CompileBindings
 
 When using [Compiled Bindings](https://docs.avaloniaui.net/docs/data-binding/compiledbindings) in your XAML, not only will your applications perform better, but it will also allow the compiler will throw an error immediately so that you do not get any surprises at runtime.
 
-Al child nodes will inherit this property, so you can enable it in your root node and disable it for a specific child if needed. Below are the 3 key properties which must be set to use in this fashion.
+All child nodes will inherit this property, so you can enable it in your root node and disable it for a specific child if needed. Below are the 3 key properties which must be set to use in this fashion.
 
 1. `xmlns:vm="using:NAMESPACE.OF.VIEWMODEL"`
 2. `x:CompileBindings="True"`
@@ -33,7 +35,7 @@ For more information, see the official documentation of Compiled Bindings to ass
              x:DataType="vm:DashboardViewModel">
 ```
 
-### AvaloniaLocator
+## AvaloniaLocator
 
 ### IRuntimePlatform
 
@@ -48,4 +50,15 @@ string ver = $"{version}{(version?.Revision != 0 ? $" ({buildDate})" : string.Em
 string platform = "";
 RuntimePlatformInfo? info = AvaloniaLocator.Current.GetService<IRuntimePlatform>()?.GetRuntimeInfo();
 platform = info.Value.OperatingSystem.ToString();
+```
+
+### Clipboard
+
+Avalonia v0.10:
+
+```cs
+  if (string.IsNullOrEmpty(text) || Application.Current is null || Application.Current.Clipboard is null)
+    return;
+
+  await Application.Current.Clipboard.SetTextAsync(text);
 ```
