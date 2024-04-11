@@ -4,6 +4,8 @@
 
 > _**WARNING:** Work in progress_
 
+### General Changes
+
 * Namespace: `Prism.Regions` -> `Prism.Navigation.Regions`
 
 ### Dialogs
