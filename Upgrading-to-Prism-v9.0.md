@@ -10,7 +10,7 @@
 
 ### Dialogs
 
-1. Closing a dialog `RequestClose`
+1. Closing a dialog `RequestClose` no longer requires the event call
    * OLD: `public event Action<IDialogResult>? RequestClose;`
    * NEW: `public DialogCloseListener RequestClose { get; }`
 
