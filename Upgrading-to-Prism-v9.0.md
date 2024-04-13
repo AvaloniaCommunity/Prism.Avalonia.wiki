@@ -13,6 +13,9 @@
 
 1. Closing a dialog via `RequestClose` changed from `event` to `DialogCloseListener`
 2. Showing a dialog no longer requires the parent window as a parameter.
+3. By default the parent window is the root main window.
+   * You can set an alternate `Window` via the DialogParameter, `KnownDialogParameters.ParentWindow`
+   * Sample (_from *.axaml.cs_): `new DialogParameters() { { KnownDialogParameters.ParentWindow, this.Parent} });`
 
 ```cs
 // NEW:
@@ -22,7 +25,6 @@
 
 // OLD:
 _dialogService.ShowDialog(
-    ParentWindow,
     nameof(MessageBoxView),
     new DialogParameters($"title={title}&message={message}"));
 ```
