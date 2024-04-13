@@ -19,9 +19,9 @@
 
 ```cs
 // NEW:
-        _dialogService.ShowDialog(
-            nameof(MessageBoxView),
-            new DialogParameters($"title={title}&message={message}"));
+_dialogService.ShowDialog(
+    nameof(MessageBoxView),
+    new DialogParameters($"title={title}&message={message}"));
 
 // OLD:
 _dialogService.ShowDialog(
