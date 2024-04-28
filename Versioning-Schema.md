@@ -1,6 +1,6 @@
 # Prism.Avalonia Version Schema
 
-The version schema uses the _Major.Minor.Build.Revision_ schema based on a hybrid between Prism library, Avalonia, and our own for provisioning.
+Our package versions are based on the [SemVer](https://semver.org/) schema _Major.Minor.Build.Revision_ using a hybrid between the Prism library, Avalonia projects, plus an incremental bump when provisioning.
 
 > **Major.Minor.Build** - _Prism library_
 > **Revision** - _Avalonia + Prism.Avalonia_
