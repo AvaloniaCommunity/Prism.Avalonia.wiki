@@ -13,7 +13,13 @@ Since Avalonia is rapidly updated, we reset our revisions back to `0` and can ge
 
 ## Example
 
-As an example, `v8.1.97.11074` uses the `8.1.97` from Prism, `1107` for Avalonia v11.0.7, and our revision `4` in the series.
+As an example, `v8.1.97.11074`
+
+| | | |
+|-|-|-|
+| Prism | `v8.1.97` | `8.1.97`
+| Avalonia | `v11.0.7` | + `.1107` | 
+| Our Revision | `rev 4` | + `4` |
 
 ## Versioning Limitations
 
