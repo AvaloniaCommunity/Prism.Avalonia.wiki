@@ -9,9 +9,11 @@ Our package versions are based on the [SemVer](https://semver.org/) schema _Majo
 
 Because .NET's `.revision` segment uses _Assembly Version Attribute_, it is limited to a `ushort` value of 65535 ([reference](https://stackoverflow.com/a/73631971/249492)). Therefore, we cannot breakup Avalonia v11.2.13 into `110213` + our Rev `99` into `11021399` for our revisions. My goal is to match Prism's schema as much as possible.
 
+Since Avalonia is rapidly updated, we reset our revisions back to `0` and can get by with a max of `9` revisions. :)
+
 ## Example
 
-As an example, `v8.1.97.11074` uses the `8.1.97` from Prism, `1107` for Avalonia v11.0.7, and `4` for our revision in that series.
+As an example, `v8.1.97.11074` uses the `8.1.97` from Prism, `1107` for Avalonia v11.0.7, and our revision `4` in the series.
 
 ## Versioning Limitations
 
