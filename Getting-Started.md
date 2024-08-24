@@ -11,7 +11,7 @@ If you're familiar with Prism.WPF, you're already ahead of the game! Prism.Avalo
 
 ### Install NuGet Packages
 
-Prism.Avalonia v8.x requires the following Packages to be installed. Currently, only DryIoc is supported with v8.1.97
+Prism.Avalonia requires the following Packages to be installed. Currently, only DryIoc is supported.
 
 | Package | NuGet |
 |-|-|
