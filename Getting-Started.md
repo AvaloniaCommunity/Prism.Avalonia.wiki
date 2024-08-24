@@ -1,7 +1,8 @@
-_**Coming Soon**_
+# Getting Started
 
+<!--
 Until we get our own Visual Studio Template extension completed, it's recommended to use the Avalonia Template to make adding Window and UserControl views easier - [VS 2019/2017](https://marketplace.visualstudio.com/items?itemName=AvaloniaTeam.AvaloniaforVisualStudio), [VS 2022](https://marketplace.visualstudio.com/items?itemName=AvaloniaTeam.AvaloniaVS).
-
+-->
 ## Basic Configuration
 
 This section steps you through the basic requirements to get your Prism.Avalonia project up and running.
@@ -124,7 +125,7 @@ Next, you
 
 **App.xaml.cs**
 
-```
+```cs
     /// <summary>Register Services and Views.</summary>
     /// <param name="containerRegistry"></param>
     protected override void RegisterTypes(IContainerRegistry containerRegistry)
@@ -154,9 +155,9 @@ Next, you
 <UserControl>
 ```
 
-**DashboardView.axml.cs
+**DashboardView.axml.cs**
 
-```xml
+```cs
 using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
 
@@ -177,7 +178,7 @@ public partial class DashboardView : UserControl
 }
 ```
 
-**DashboardViewModel.cs
+**DashboardViewModel.cs**
 
 ```cs
 public class DashboardViewModel : BindableBase
@@ -218,6 +219,7 @@ When your Prism.Avalonia `App` starts, the following overridable methods are inv
 2. `Initialize();`
 3. `RegisterTypes(IContainerRegistry);`
 4. `ConfigureModuleCatalog(IModuleCatalog)`
+5. `ConfigureRegionAdapterMappings(RegionAdapterMappings)`
 5. `RegisterFrameworkExceptionTypes()`
 6. `CreateShell();`
 5. `OnInitialized();`
